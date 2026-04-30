@@ -1,0 +1,14 @@
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\bin\Debug\net8.0\SubscriptionBillingSystem.exe
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\bin\Debug\net8.0\SubscriptionBillingSystem.deps.json
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\bin\Debug\net8.0\SubscriptionBillingSystem.runtimeconfig.json
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\bin\Debug\net8.0\SubscriptionBillingSystem.dll
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\bin\Debug\net8.0\SubscriptionBillingSystem.pdb
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.AssemblyInfoInputs.cache
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.AssemblyInfo.cs
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.csproj.CoreCompileInputs.cache
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.dll
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\refint\SubscriptionBillingSystem.dll
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.pdb
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\SubscriptionBillingSystem.genruntimeconfig.cache
+C:\Users\Olalekan\RiderProjects\SubscriptionBillingSystem\obj\Debug\net8.0\ref\SubscriptionBillingSystem.dll
