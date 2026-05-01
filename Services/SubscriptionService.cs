@@ -19,7 +19,8 @@ public class SubscriptionService
     }
     
     // CREATE (Registering new Subscription)
-    public void AddBasic(string customerName)
+
+    public bool AddBasic(string customerName)
     {
         var newId = "SUB" + (DataStore.Subscriptions.Count + 1).ToString("D3");
 
@@ -31,10 +32,12 @@ public class SubscriptionService
             EndDate = DateTime.Now.AddMonths(1),
             Status = "Active"
         };
+
         DataStore.Subscriptions.Add(sub);
+        return true;
     }
 
-    public void AddPremium(string customerName, string supportTier, int storage)
+    public bool AddPremium(string customerName, string supportTier, int storage)
     {
         var newId = "SUB" + (DataStore.Subscriptions.Count + 1).ToString("D3");
 
@@ -48,22 +51,23 @@ public class SubscriptionService
             SupportTier = supportTier,
             CloudStorageGB = storage
         };
-        DataStore.Subscriptions.Add(sub);
-    }
-    
-    // UPGRADE (Basic---Premium)
-    public bool Upgrade(string id)
-    {
-        var sub = GetById(id);
 
+        DataStore.Subscriptions.Add(sub);
+        return true;
+    }
+
+
+    // UPGRADE (Basic---Premium)
+    public bool UpgradeToPremium(string id)
+    {
+        var sub = DataStore.Subscriptions.FirstOrDefault(s => s.SubscriptionID == id);
         if (sub == null) return false;
 
+        if (sub.Status == "Expired") return false;
+
         if (sub is PremiumPlan) return false;
-        
-        if (sub.EndDate <= DateTime.Now) return false;
-        
-        // Creating New Premium Plan
-        var upgraded = new PremiumPlan
+
+        var upgraded = new PremiumPlan()
         {
             SubscriptionID = sub.SubscriptionID,
             CustomerName = sub.CustomerName,
@@ -71,12 +75,13 @@ public class SubscriptionService
             EndDate = sub.EndDate,
             Status = sub.Status,
             SupportTier = "Gold",
-            CloudStorageGB = 100
+            CloudStorageGB = 50
         };
 
         DataStore.Subscriptions.Remove(sub);
         DataStore.Subscriptions.Add(upgraded);
-        return true;
+        
+        return true; 
     }
     
     // Cancel --- Ending the Billing Cycle

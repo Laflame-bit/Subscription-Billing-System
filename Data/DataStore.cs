@@ -48,6 +48,15 @@ public class DataStore
         },
 
         // Expired
+        
+        new BasicPlan
+        {
+            SubscriptionID = "SUB011",
+            CustomerName = "Wes",
+            StartDate = DateTime.Now.AddMonths(-3),
+            EndDate = DateTime.Now.AddDays(-8),
+            Status = "Expired"
+        },
 
         new BasicPlan
         {
@@ -70,6 +79,15 @@ public class DataStore
         },
 
         // Expiring Soon
+        
+        new BasicPlan
+        {
+            SubscriptionID = "SUB012",
+            CustomerName = "Oluwatosin",
+            StartDate = DateTime.Now.AddMonths(-2),
+            EndDate = DateTime.Now.AddDays(11),
+            Status = "Active"
+        },
 
         new BasicPlan
         {

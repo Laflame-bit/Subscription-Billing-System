@@ -25,6 +25,33 @@ public class AdminService
         });
     }
     
+    // GETTING EXPIRED SUBSCRIPTIONS
+    
+    public List<Subscription> GetExpiredSubscriptions()
+    {
+        return DataStore.Subscriptions
+            .Where(s => s.Status == "Expired")
+            .ToList();
+    }
+    
+    //GETTING HIGH VALUE PLANS 
+    
+    public List<Subscription> GetHighValuePlans()
+    {
+        return DataStore.Subscriptions
+            .Where(s => s is PremiumPlan)
+            .ToList();
+    }
+    
+    // EXPIRING SOON
+    public List<Subscription> GetExpiringSoon()
+    {
+        return DataStore.Subscriptions
+            .Where(s => s.EndDate <= DateTime.Now.AddDays(30) && s.Status == "Active")
+            .ToList();
+    }
+    
+    
     //ACTIVE USERS COUNT 
     public int GetActiveUsers()
     {
@@ -32,6 +59,31 @@ public class AdminService
             .Count(s => s.Status == "Active");
     }
     
+    
+    // GETTING AVERAGE PER USER
+    
+    
+    public decimal GetAverageRevenuePerUser()
+    {
+        var activeSubs = DataStore.Subscriptions
+            .Where(s => s.Status == "Active")
+            .ToList();
+
+        if (!activeSubs.Any())
+            return 0m;
+
+        var totalRevenue = activeSubs.Sum(s =>
+        {
+            if (s is BasicPlan) return 9000m;
+
+            if (s is PremiumPlan p)
+                return 18000m + (p.CloudStorageGB * 100m);
+
+            return 0m;
+        });
+
+        return totalRevenue / activeSubs.Count;
+    }
     // PLAN POPULARITY
     public List<object> GetPlanPopularity()
     {
@@ -113,6 +165,15 @@ public class AdminService
             },
 
             // Expired
+            
+            new BasicPlan
+            {
+                SubscriptionID = "SUB011",
+                CustomerName = "Wes",
+                StartDate = DateTime.Now.AddMonths(-3),
+                EndDate = DateTime.Now.AddDays(-8),
+                Status = "Expired"
+            },
 
             new BasicPlan
             {
@@ -135,6 +196,15 @@ public class AdminService
             },
 
             // Expiring Soon
+            
+            new BasicPlan
+                    {
+                        SubscriptionID = "SUB012",
+                        CustomerName = "Oluwatosin",
+                        StartDate = DateTime.Now.AddMonths(-2),
+                        EndDate = DateTime.Now.AddDays(11),
+                        Status = "Active"
+                    },
 
             new BasicPlan
             {
